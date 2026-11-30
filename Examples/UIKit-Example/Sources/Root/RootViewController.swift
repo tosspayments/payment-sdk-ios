@@ -152,8 +152,8 @@ final class RootViewController: ViewController {
     @objc func resetClientKey() {
         클라이언트키화면.text = Environment.Constant.defaultClientKey
         Environment.clientKey = Environment.Constant.defaultClientKey
-        커스터머키화면.text = Environment.Constant.defaultCustomerKey
         Environment.customerKey = Environment.Constant.defaultCustomerKey
+        커스터머키화면.text = Environment.customerKey
         브랜드키리다이렉트화면.text = Environment.Constant.defaultBrandpayRedirectURL
         Environment.brandPayRedirectURL = Environment.Constant.defaultBrandpayRedirectURL
         국가화면.text = Environment.Constant.defaultCountryName

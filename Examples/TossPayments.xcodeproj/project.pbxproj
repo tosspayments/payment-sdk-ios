@@ -24,6 +24,7 @@
 		6AB1E2F62A77976700D49332 /* BrowserPopupHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2A92A77976700D49332 /* BrowserPopupHandler.swift */; };
 		6AB1E2F72A77976700D49332 /* BrowserPopupWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2AA2A77976700D49332 /* BrowserPopupWindowController.swift */; };
 		6AB1E2F82A77976700D49332 /* URLComponent+TossPaymentExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2AC2A77976700D49332 /* URLComponent+TossPaymentExtension.swift */; };
+		79ECF8867D470FC403ECCB2E /* JavaScriptLiteral.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69B5FA697B47079CCB08ABD /* JavaScriptLiteral.swift */; };
 		6AB1E2F92A77976700D49332 /* UIWindow+TossPaymentExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2AD2A77976700D49332 /* UIWindow+TossPaymentExtension.swift */; };
 		6AB1E2FA2A77976700D49332 /* TossPayments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2B02A77976700D49332 /* TossPayments.swift */; };
 		6AB1E2FB2A77976700D49332 /* PaymentMethodWidget+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2B22A77976700D49332 /* PaymentMethodWidget+Extensions.swift */; };
@@ -77,6 +78,8 @@
 		6AB1E3282A77976700D49332 /* VirtualAccountPaymentInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2EB2A77976700D49332 /* VirtualAccountPaymentInfo.swift */; };
 		6AB1E3292A77976700D49332 /* DefaultPaymentInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2EC2A77976700D49332 /* DefaultPaymentInfo.swift */; };
 		6AB1E32A2A77976700D49332 /* WidgetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2EE2A77976700D49332 /* WidgetService.swift */; };
+		006F69FF14AF20BC9CD6B426 /* PaymentNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0527A236EA5BD21867AB6A1D /* PaymentNavigator.swift */; };
+		27AE974C4E243199515E9E08 /* PaymentNavigationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB47940EEE95E14332F6A23 /* PaymentNavigationPolicy.swift */; };
 		6AB1E32B2A77976700D49332 /* TossPaymentsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2EF2A77976700D49332 /* TossPaymentsService.swift */; };
 		6AB1E32C2A77976700D49332 /* TossPaymentsEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2F02A77976700D49332 /* TossPaymentsEnvironment.swift */; };
 		6AB1E32D2A77976700D49332 /* TossPaymentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E2F32A77976700D49332 /* TossPaymentsView.swift */; };
@@ -97,6 +100,7 @@
 		6AB1E3832A7799FC00D49332 /* PaymentWidgetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E3722A7799FC00D49332 /* PaymentWidgetViewController.swift */; };
 		6AB1E3842A7799FC00D49332 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E3742A7799FC00D49332 /* RootViewController.swift */; };
 		6AB1E3852A7799FC00D49332 /* Environment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E3762A7799FC00D49332 /* Environment.swift */; };
+		E09F5EB5ABEE95DC5E0C37D1 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD141B9499955DF19A5F078 /* KeychainStore.swift */; };
 		6AB1E3862A7799FC00D49332 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E3782A7799FC00D49332 /* ViewController.swift */; };
 		6AB1E3872A7799FC00D49332 /* TextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E3792A7799FC00D49332 /* TextField.swift */; };
 		6AB1E3882A7799FC00D49332 /* Button.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB1E37A2A7799FC00D49332 /* Button.swift */; };
@@ -170,6 +174,7 @@
 		6AB1E2A92A77976700D49332 /* BrowserPopupHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrowserPopupHandler.swift; sourceTree = "<group>"; };
 		6AB1E2AA2A77976700D49332 /* BrowserPopupWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrowserPopupWindowController.swift; sourceTree = "<group>"; };
 		6AB1E2AC2A77976700D49332 /* URLComponent+TossPaymentExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "URLComponent+TossPaymentExtension.swift"; sourceTree = "<group>"; };
+		C69B5FA697B47079CCB08ABD /* JavaScriptLiteral.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaScriptLiteral.swift; sourceTree = "<group>"; };
 		6AB1E2AD2A77976700D49332 /* UIWindow+TossPaymentExtension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIWindow+TossPaymentExtension.swift"; sourceTree = "<group>"; };
 		6AB1E2B02A77976700D49332 /* TossPayments.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TossPayments.swift; sourceTree = "<group>"; };
 		6AB1E2B22A77976700D49332 /* PaymentMethodWidget+Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "PaymentMethodWidget+Extensions.swift"; sourceTree = "<group>"; };
@@ -223,6 +228,8 @@
 		6AB1E2EB2A77976700D49332 /* VirtualAccountPaymentInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VirtualAccountPaymentInfo.swift; sourceTree = "<group>"; };
 		6AB1E2EC2A77976700D49332 /* DefaultPaymentInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DefaultPaymentInfo.swift; sourceTree = "<group>"; };
 		6AB1E2EE2A77976700D49332 /* WidgetService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WidgetService.swift; sourceTree = "<group>"; };
+		0527A236EA5BD21867AB6A1D /* PaymentNavigator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentNavigator.swift; sourceTree = "<group>"; };
+		DAB47940EEE95E14332F6A23 /* PaymentNavigationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentNavigationPolicy.swift; sourceTree = "<group>"; };
 		6AB1E2EF2A77976700D49332 /* TossPaymentsService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TossPaymentsService.swift; sourceTree = "<group>"; };
 		6AB1E2F02A77976700D49332 /* TossPaymentsEnvironment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TossPaymentsEnvironment.swift; sourceTree = "<group>"; };
 		6AB1E2F32A77976700D49332 /* TossPaymentsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TossPaymentsView.swift; sourceTree = "<group>"; };
@@ -242,6 +249,7 @@
 		6AB1E3722A7799FC00D49332 /* PaymentWidgetViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PaymentWidgetViewController.swift; sourceTree = "<group>"; };
 		6AB1E3742A7799FC00D49332 /* RootViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 		6AB1E3762A7799FC00D49332 /* Environment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Environment.swift; sourceTree = "<group>"; };
+		7FD141B9499955DF19A5F078 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		6AB1E3782A7799FC00D49332 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		6AB1E3792A7799FC00D49332 /* TextField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TextField.swift; sourceTree = "<group>"; };
 		6AB1E37A2A7799FC00D49332 /* Button.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Button.swift; sourceTree = "<group>"; };
@@ -363,6 +371,7 @@
 			isa = PBXGroup;
 			children = (
 				6AB1E2AC2A77976700D49332 /* URLComponent+TossPaymentExtension.swift */,
+				C69B5FA697B47079CCB08ABD /* JavaScriptLiteral.swift */,
 				6AB1E2AD2A77976700D49332 /* UIWindow+TossPaymentExtension.swift */,
 				6A075CCF2B612EEB00CBA7BE /* UIView+TossPaymentExtension.swift */,
 			);
@@ -544,6 +553,8 @@
 			isa = PBXGroup;
 			children = (
 				6AB1E2EE2A77976700D49332 /* WidgetService.swift */,
+				0527A236EA5BD21867AB6A1D /* PaymentNavigator.swift */,
+				DAB47940EEE95E14332F6A23 /* PaymentNavigationPolicy.swift */,
 				6AB1E2EF2A77976700D49332 /* TossPaymentsService.swift */,
 				6AB1E2F02A77976700D49332 /* TossPaymentsEnvironment.swift */,
 			);
@@ -659,6 +670,7 @@
 			isa = PBXGroup;
 			children = (
 				6AB1E3762A7799FC00D49332 /* Environment.swift */,
+				7FD141B9499955DF19A5F078 /* KeychainStore.swift */,
 			);
 			path = Environment;
 			sourceTree = "<group>";
@@ -888,6 +900,8 @@
 				6AB1E31F2A77976700D49332 /* CarrierCode.swift in Sources */,
 				49E80D8A6560494E8F9C5159 /* SubOrder.swift in Sources */,
 				6AB1E32A2A77976700D49332 /* WidgetService.swift in Sources */,
+				006F69FF14AF20BC9CD6B426 /* PaymentNavigator.swift in Sources */,
+				27AE974C4E243199515E9E08 /* PaymentNavigationPolicy.swift in Sources */,
 				6AB1E3072A77976700D49332 /* CustomRequestMessage.swift in Sources */,
 				6AB1E3282A77976700D49332 /* VirtualAccountPaymentInfo.swift in Sources */,
 				6AB1E30C2A77976700D49332 /* ErrorHandler.swift in Sources */,
@@ -895,6 +909,7 @@
 				6AB1E3032A77976700D49332 /* WidgetMessageProtocol.swift in Sources */,
 				6AB1E31D2A77976700D49332 /* EscrowProducts.swift in Sources */,
 				6AB1E2F82A77976700D49332 /* URLComponent+TossPaymentExtension.swift in Sources */,
+				79ECF8867D470FC403ECCB2E /* JavaScriptLiteral.swift in Sources */,
 				6AB1E2F72A77976700D49332 /* BrowserPopupWindowController.swift in Sources */,
 				6AB1E2FD2A77976700D49332 /* PaymentWidgetComponent.swift in Sources */,
 				6AB1E3222A77976700D49332 /* GiftCertificatePaymentInfo.swift in Sources */,
@@ -932,6 +947,7 @@
 			files = (
 				6ACD03AC2A778F9B00B6DAD1 /* AppDelegate.swift in Sources */,
 				6AB1E3852A7799FC00D49332 /* Environment.swift in Sources */,
+				E09F5EB5ABEE95DC5E0C37D1 /* KeychainStore.swift in Sources */,
 				6AB1E37B2A7799FC00D49332 /* PaymentsViewController.swift in Sources */,
 				6AB1E3872A7799FC00D49332 /* TextField.swift in Sources */,
 				5AC0DA922BE8B4E00095E9B6 /* AlipayViewController.swift in Sources */,

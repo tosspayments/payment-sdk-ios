@@ -21,7 +21,7 @@ public final class Environment {
             return scheme + "://"
         }()
         static let defaultClientKey = "test_ck_P24xLea5zVA5mxMkelxVQAMYNwW6"
-        static let defaultCustomerKey = "TOSSPAYMENTS"
+        static var defaultCustomerKey: String { UUID().uuidString }
         static let defaultBrandpayRedirectURL: String = {
             if let brandPayRedirectURL = Bundle.main.object(forInfoDictionaryKey: "BRANDPAY_REDIRECT_URL") as? String,
                !brandPayRedirectURL.isEmpty {
@@ -38,15 +38,15 @@ public final class Environment {
     }
     
     // swiftlint:disable:next line_length
-    static var clientKey: String = UserDefaults.standard.string(forKey: "TossPayments.ClientKey") ?? Constant.defaultClientKey {
+    static var clientKey: String = KeychainStore.string(forKey: "TossPayments.ClientKey") ?? Constant.defaultClientKey {
         didSet {
-            UserDefaults.standard.set(clientKey, forKey: "TossPayments.ClientKey")
+            KeychainStore.set(clientKey, forKey: "TossPayments.ClientKey")
         }
     }
     // swiftlint:disable:next line_length
-    static var customerKey: String = UserDefaults.standard.string(forKey: "TossPayments.CustomerKey") ?? Constant.defaultCustomerKey {
+    static var customerKey: String = storedCustomerKey() {
         didSet {
-            UserDefaults.standard.set(customerKey, forKey: "TossPayments.CustomerKey")
+            KeychainStore.set(customerKey, forKey: "TossPayments.CustomerKey")
         }
     }
     
@@ -83,5 +83,19 @@ public final class Environment {
         didSet {
             UserDefaults.standard.set(variantKey, forKey: "TossPayments.VariantKey")
         }
+    }
+
+    private static func storedCustomerKey() -> String {
+        if let customerKey = KeychainStore.string(forKey: "TossPayments.CustomerKey") {
+            return customerKey
+        }
+        let customerKey = Constant.defaultCustomerKey
+        KeychainStore.set(customerKey, forKey: "TossPayments.CustomerKey")
+        return customerKey
+    }
+
+    static func removeKeysFromUserDefaults() {
+        UserDefaults.standard.removeObject(forKey: "TossPayments.ClientKey")
+        UserDefaults.standard.removeObject(forKey: "TossPayments.CustomerKey")
     }
 }

@@ -8,6 +8,10 @@
 import Foundation
 
 enum WebConstants {
-    static var successURL: String { "tosspayments://success" }
-    static var failURL: String { "tosspayments://fail" }
+    static var successURL: String { "\(resultScheme)://\(successHost)" }
+    static var failURL: String { "\(resultScheme)://\(failHost)" }
+
+    static let resultScheme = "tosspayments"
+    static let successHost = "success"
+    static let failHost = "fail"
 }

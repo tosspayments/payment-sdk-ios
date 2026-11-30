@@ -20,7 +20,7 @@ private enum Constants {
 }
 
 class TossPaymentsContentViewModel: ObservableObject {
-    let widget = PaymentWidget(clientKey: Constants.clientKey, customerKey: "Test")
+    let widget = PaymentWidget(clientKey: Constants.clientKey, customerKey: UUID().uuidString)
 
 
     @Published

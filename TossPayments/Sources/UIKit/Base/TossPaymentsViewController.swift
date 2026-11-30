@@ -14,7 +14,7 @@ final class TossPaymentsViewController: UIViewController {
     lazy var webView: WKWebView = {
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(SuccessHandler(self), name: ScriptName.success.rawValue, allowedOrigin: service.baseURL)
-        configuration.userContentController.add(ErrorHandler(error), name: ScriptName.error.rawValue, allowedOrigin: service.baseURL)
+        configuration.userContentController.add(ErrorHandler({ [weak self] fail in self?.error?(fail) }), name: ScriptName.error.rawValue, allowedOrigin: service.baseURL)
         let webView = WKWebView(frame: .zero, configuration: configuration)
         return webView
     }()

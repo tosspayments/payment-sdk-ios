@@ -23,9 +23,11 @@ final class MessageHandler {
     func handle(jsonObject: [String: Any]) {
         switch jsonObject["name"] as? String {
         case "updateAgreementStatus":
-            paymentMethod?.evaluateJavaScript("""
-        widget.updateAgreementStatus(\(jsonObject))
+            if let message = JavaScriptLiteral.object(jsonObject) {
+                paymentMethod?.evaluateJavaScript("""
+        widget.updateAgreementStatus(\(message))
         """)
+            }
             guard let agreement = agreement else { return }
             guard let agreementStatus = UpdateAgreementStatusMessage(jsonObject: jsonObject).response
             else { return }

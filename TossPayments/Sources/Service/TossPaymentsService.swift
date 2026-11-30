@@ -36,6 +36,9 @@ class TossPaymentsService: NSObject, PaymentServiceProtocol {
     var failURLHandler: ((URL) -> Void)?
     var successURLHandler: ((URL) -> Void)?
     var orderId: String
+    private lazy var navigator = PaymentNavigator(
+        policy: PaymentNavigationPolicy(resultOrderId: orderId, baseURL: baseURL)
+    )
     
     // 한번만 요청할 Javascript 요청 여부
     private var didEvaluateRequestPaymentJavascript: Bool = false
@@ -51,7 +54,7 @@ extension TossPaymentsService {
             <meta charset="UTF-8">
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <script src="https://js.tosspayments.com/\(TossPaymentsEnvironment.stage)"></script>
+            <script src="https://js.tosspayments.com/\(TossPaymentsEnvironment.scriptStage)"></script>
         </head>
 
         <body>
@@ -63,8 +66,8 @@ extension TossPaymentsService {
     
     var requestPaymentJavascript: String {
         let javascriptString = """
-        var tossPayments = TossPayments('\(clientKey)');
-        tossPayments.requestPayment('\(paymentMethod.rawValue)', \(paymentInfo.requestJSONString ?? ""));
+        var tossPayments = TossPayments(\(JavaScriptLiteral.string(clientKey)));
+        tossPayments.requestPayment(\(JavaScriptLiteral.string(paymentMethod.rawValue)), \(paymentInfo.requestJSONString ?? ""));
         """
         return javascriptString
     }
@@ -84,19 +87,11 @@ extension TossPaymentsService: WKNavigationDelegate {
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
-        //  FailURL 혹은 SuccessURL 처리
-        if handleResult(with: navigationAction) {
-            decisionHandler(.cancel)
-            return
-        }
-        
-        // https 이외의 action 처리
-        if handleActionExceptHTTP(with: navigationAction) {
-            decisionHandler(.cancel)
-            return
-        }
-        
-        decisionHandler(.allow)
+        decisionHandler(navigator.actionPolicy(
+            for: navigationAction,
+            onSuccess: successURLHandler,
+            onFail: failURLHandler
+        ))
     }
     
     func webView(
@@ -106,47 +101,6 @@ extension TossPaymentsService: WKNavigationDelegate {
         if webView.url?.absoluteString == "https://tosspayments.com/" {
             self.evaluateRequestPaymentJavascript(with: webView)
         }
-    }
-}
-
-extension TossPaymentsService {
-    
-    private func handleResult(with navigationAction: WKNavigationAction) -> Bool {
-        guard let url = navigationAction.request.url else { return false }
-        let urlString = url.absoluteString
-        
-        if urlString.hasPrefix(WebConstants.failURL) {
-            failURLHandler?(url)
-            return true
-        } else if urlString.hasPrefix(WebConstants.successURL) {
-            successURLHandler?(url)
-            return true
-        }
-        
-        return false
-    }
-    
-    private func handleActionExceptHTTP(with navigationAction: WKNavigationAction) -> Bool {
-        guard let url = navigationAction.request.url else { return false }
-        guard !(url.scheme?.hasPrefix("http") ?? false) else { return false }
-        guard url.scheme != "about" else { return false }
-        let app = UIApplication.shared
-        app.open(url, options: [:]) { success in
-                if !success {
-                    self.handleUnInstalledApp(scheme: url.scheme)
-                }
-            }
-    
-        return true
-    }
-    
-    private func handleUnInstalledApp(scheme: String?) {
-        guard let scheme = scheme,
-        let appStoreURLString = AppSchemeManager.appStoreUrlFrom(scheme: scheme),
-        let appStoreURL = URL(string: appStoreURLString) else {
-            return
-        }
-        UIApplication.shared.open(appStoreURL)
     }
 }
 

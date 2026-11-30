@@ -127,7 +127,6 @@ class AlipayViewController: ViewController {
         let tossPayments = TossPayments(clientKey: Environment.clientKey)
         tossPayments.delegate = self
         let orderId = randomString(length: 10)
-        print(orderId)
         tossPayments.requestPayment(PaymentMethod.해외간편결제, ForeignEasyPayPaymentInfo(
             amount: 결제금액,
             orderId: orderId,

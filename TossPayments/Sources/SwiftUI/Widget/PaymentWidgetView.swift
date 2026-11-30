@@ -9,6 +9,7 @@
 import SwiftUI
 
 @available(iOS 14.0, *)
+@available(*, deprecated, message: "use TossPaymentsView")
 public struct PaymentWidgetView: View {
     
     private let service: TossPaymentsService
@@ -64,6 +65,7 @@ public struct PaymentWidgetView: View {
 }
 
 @available(iOS 14.0, *)
+@available(*, deprecated, message: "use TossPaymentsView")
 struct PaymentWidgetView_Previews: PreviewProvider {
     static var previews: some View {
         PaymentWidgetView(

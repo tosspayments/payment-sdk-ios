@@ -58,9 +58,6 @@ struct ContentView: View {
                 isPresented: $showingTossPayments
             )
             .onSuccess { (paymentKey: String, orderId: String, amount: Int64) in
-                print("onSuccess paymentKey \(paymentKey)")
-                print("onSuccess orderId \(orderId)")
-                print("onSuccess amount \(amount)")
                 let title = "TossPayments 요청에 성공하였습니다."
                 let message = """
                     onSuccess
@@ -72,9 +69,6 @@ struct ContentView: View {
                 showingResultAlert = true
             }
             .onFail { (errorCode: String, errorMessage: String, orderId: String) in
-                print("onFail errorCode \(errorCode)")
-                print("onFail errorMessage \(errorMessage)")
-                print("onFail orderId \(orderId)")
                 let title = "TossPayments 요청에 실패하였습니다."
                 let message = """
                 onFail

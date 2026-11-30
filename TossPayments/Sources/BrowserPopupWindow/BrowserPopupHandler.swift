@@ -21,8 +21,8 @@ protocol BrowserPopupHandler {
 extension BrowserPopupHandler {
     
     func createPopupWindow(parentWebView: WKWebView, configuration: WKWebViewConfiguration) -> WKWebView {
-        let popupWebView = WKWebView(frame: parentWebView.frame, configuration: configuration)
-        popupWebView.navigationDelegate = parentWebView.navigationDelegate
+        configuration.userContentController = WKUserContentController()
+        let popupWebView = PopupWebView(frame: parentWebView.frame, configuration: configuration)
         popupWebView.uiDelegate = parentWebView.uiDelegate
 #if DEBUG && swift(>=5.8)
         if #available(iOS 16.4, *) {
@@ -48,4 +48,17 @@ extension BrowserPopupHandler {
         }
     }
     
+}
+
+private final class PopupWebView: WKWebView {
+    private let navigationOnlyDelegate = NavigationOnlyDelegate(baseURL: nil)
+
+    override init(frame: CGRect, configuration: WKWebViewConfiguration) {
+        super.init(frame: frame, configuration: configuration)
+        navigationDelegate = navigationOnlyDelegate
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
 }

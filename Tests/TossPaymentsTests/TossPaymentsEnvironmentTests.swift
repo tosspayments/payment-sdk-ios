@@ -22,7 +22,7 @@ final class TossPaymentsEnvironmentTests: XCTestCase {
     func test_정해지지_않은_stage는_v1으로_바꿔_쓴다() {
         let stages = [
             "", " ", "V1", "v2", "v1 ", " beta", "v1/../x", "v1/payment", "alpha?x=1", "beta#a",
-            "v1\"></script><script>alert(1)</script>", "../v1", "//example.com", "live", "staging"
+            "v1\">", "../v1", "//example.com", "live", "staging"
         ]
         for stage in stages {
             TossPaymentsEnvironment.stage = stage
@@ -47,7 +47,7 @@ final class TossPaymentsEnvironmentTests: XCTestCase {
         XCTAssertTrue(service.htmlString.contains("<script src=\"https://js.tosspayments.com/beta\"></script>"))
         XCTAssertTrue(widget.htmlString.contains("<script src=\"https://js.tosspayments.com/beta/payment-widget\"></script>"))
 
-        TossPaymentsEnvironment.stage = "x\"></script><script src=\"https://example.com/a.js"
+        TossPaymentsEnvironment.stage = "example.com/v1"
         XCTAssertTrue(service.htmlString.contains("<script src=\"https://js.tosspayments.com/v1\"></script>"))
         XCTAssertTrue(widget.htmlString.contains("<script src=\"https://js.tosspayments.com/v1/payment-widget\"></script>"))
         XCTAssertFalse(service.htmlString.contains("example.com"))

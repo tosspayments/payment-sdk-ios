@@ -28,15 +28,11 @@ final class PaymentNavigatorTests: XCTestCase {
         XCTAssertEqual(successes, [])
     }
 
-    func test_서브_프레임이_보낸_성공_URL은_전달하지_않는다() {
-        XCTAssertEqual(decide("tosspayments://success?orderId=order-1", sourceIsMainFrame: false), .cancel)
+    func test_메인_프레임으로_가지_않는_결과_URL은_전달하지_않는다() {
+        XCTAssertEqual(decide("tosspayments://success?orderId=order-1", toMainFrame: false), .cancel)
+        XCTAssertEqual(decide("tosspayments://fail?code=A", toMainFrame: false), .cancel)
         XCTAssertEqual(successes, [])
         XCTAssertEqual(fails, [])
-    }
-
-    func test_대상_프레임이_없는_성공_URL은_전달하지_않는다() {
-        XCTAssertEqual(decide("tosspayments://success?orderId=order-1", targetIsMainFrame: nil), .cancel)
-        XCTAssertEqual(successes, [])
     }
 
     func test_orderId가_다른_성공_URL은_전달하지_않고_뒤따르는_올바른_결과는_전달한다() {
@@ -63,23 +59,18 @@ final class PaymentNavigatorTests: XCTestCase {
 
     func test_https는_허용하고_http와_열지_않는_scheme은_취소한다() {
         XCTAssertEqual(decide("https://payment-gateway.tosspayments.com/mobile"), .allow)
-        XCTAssertEqual(decide("about:blank", targetIsMainFrame: false), .allow)
+        XCTAssertEqual(decide("about:blank", toMainFrame: false), .allow)
         XCTAssertEqual(decide("http://example.com"), .cancel)
-        XCTAssertEqual(decide("data:text/html,a"), .cancel)
-        XCTAssertEqual(decide("file:///etc/hosts"), .cancel)
+        XCTAssertEqual(decide("data:text/plain,a"), .cancel)
+        XCTAssertEqual(decide("file:///tmp/a.html"), .cancel)
         XCTAssertEqual(successes, [])
         XCTAssertEqual(fails, [])
     }
 
-    private func decide(
-        _ url: String,
-        sourceIsMainFrame: Bool = true,
-        targetIsMainFrame: Bool? = true
-    ) -> WKNavigationActionPolicy {
+    private func decide(_ url: String, toMainFrame: Bool = true) -> WKNavigationActionPolicy {
         return navigator.actionPolicy(
             for: URL(string: url)!,
-            fromMainFrame: sourceIsMainFrame,
-            toMainFrame: targetIsMainFrame ?? false,
+            toMainFrame: toMainFrame,
             onSuccess: { self.successes.append($0) },
             onFail: { self.fails.append($0) }
         )

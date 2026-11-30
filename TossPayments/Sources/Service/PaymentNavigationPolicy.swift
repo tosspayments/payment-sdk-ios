@@ -17,7 +17,7 @@ struct PaymentNavigationPolicy {
         self.plainHTTPOrigin = baseURL.flatMap(PaymentNavigationPolicy.plainHTTPOrigin)
     }
 
-    func decision(for url: URL?, fromMainFrame: Bool, toMainFrame: Bool) -> PaymentNavigationDecision {
+    func decision(for url: URL?, toMainFrame: Bool) -> PaymentNavigationDecision {
         guard let url = url, let scheme = url.scheme?.lowercased() else { return .allow }
         switch scheme {
         case "https", "about":
@@ -25,7 +25,7 @@ struct PaymentNavigationPolicy {
         case "http":
             return BridgeOrigin(url: url) == plainHTTPOrigin ? .allow : .cancel
         case WebConstants.resultScheme:
-            return resultDecision(for: url, betweenMainFrames: fromMainFrame && toMainFrame)
+            return resultDecision(for: url, toMainFrame: toMainFrame)
         case "javascript", "file", "content", "data":
             return .cancel
         default:
@@ -33,8 +33,8 @@ struct PaymentNavigationPolicy {
         }
     }
 
-    private func resultDecision(for url: URL, betweenMainFrames: Bool) -> PaymentNavigationDecision {
-        guard let orderId = resultOrderId, !orderId.isEmpty, betweenMainFrames else { return .cancel }
+    private func resultDecision(for url: URL, toMainFrame: Bool) -> PaymentNavigationDecision {
+        guard let orderId = resultOrderId, toMainFrame else { return .cancel }
         switch url.host?.lowercased() {
         case WebConstants.successHost:
             return PaymentNavigationPolicy.hasOrderId(orderId, in: url) ? .success(url) : .cancel
@@ -53,7 +53,7 @@ struct PaymentNavigationPolicy {
     private static func hasOrderId(_ orderId: String, in url: URL) -> Bool {
         let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let values = queryItems.filter { $0.name == "orderId" }.map { $0.value ?? "" }
-        guard values.count == 1, let value = values.first else { return false }
+        guard !orderId.isEmpty, values.count == 1, let value = values.first else { return false }
         return value == orderId || value == orderId.removingPercentEncoding
     }
 }

@@ -247,7 +247,7 @@ extension PaymentWidgetViewController: TossPaymentsWidgetStatusDelegate {
     }
     
     public func didReceiveFail(_ name: String, fail: TossPaymentsResult.Fail) {
-        Logger.debug("didReceiveFail \(name), \(fail)")
+        Logger.debug("didReceiveFail \(name), \(fail.errorCode)")
     }
 }
 

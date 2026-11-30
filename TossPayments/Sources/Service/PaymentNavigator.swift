@@ -17,7 +17,6 @@ final class PaymentNavigator {
     ) -> WKNavigationActionPolicy {
         return actionPolicy(
             for: navigationAction.request.url,
-            fromMainFrame: navigationAction.sourceFrame.isMainFrame,
             toMainFrame: navigationAction.targetFrame?.isMainFrame ?? false,
             onSuccess: onSuccess,
             onFail: onFail
@@ -26,12 +25,11 @@ final class PaymentNavigator {
 
     func actionPolicy(
         for url: URL?,
-        fromMainFrame: Bool,
         toMainFrame: Bool,
         onSuccess: ((URL) -> Void)?,
         onFail: ((URL) -> Void)?
     ) -> WKNavigationActionPolicy {
-        let decision = policy.decision(for: url, fromMainFrame: fromMainFrame, toMainFrame: toMainFrame)
+        let decision = policy.decision(for: url, toMainFrame: toMainFrame)
         switch decision {
         case .allow:
             return .allow

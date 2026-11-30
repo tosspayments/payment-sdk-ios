@@ -31,11 +31,54 @@ final class PaymentNavigationPolicyTests: XCTestCase {
         XCTAssertEqual(decide("tosspayments://success?orderId=ORDER-20261130&paymentKey=key&amount=1000"), .cancel)
     }
 
-    func test_orderId가_없거나_빈_성공_URL은_받지_않는다() {
-        XCTAssertEqual(decide("tosspayments://success"), .cancel)
-        XCTAssertEqual(decide("tosspayments://success?paymentKey=key&amount=1000"), .cancel)
-        XCTAssertEqual(decide("tosspayments://success?orderId=&paymentKey=key"), .cancel)
-        XCTAssertEqual(decide("tosspayments://success?orderId"), .cancel)
+    func test_orderId가_없거나_빈_성공_URL은_요청한_orderId의_실패로_받는다() {
+        let urls = [
+            "tosspayments://success",
+            "tosspayments://success?paymentType=NORMAL",
+            "tosspayments://success?paymentKey=key&amount=1000",
+            "tosspayments://success?orderId=&paymentKey=key",
+            "tosspayments://success?orderId",
+            "tosspayments://success?orderId=&orderId="
+        ]
+        for url in urls {
+            guard case .fail(let failURL) = decide(url) else {
+                XCTFail(url)
+                continue
+            }
+            XCTAssertEqual(failURL.scheme, "tosspayments", url)
+            XCTAssertEqual(failURL.host, "fail", url)
+            XCTAssertEqual(query(of: failURL, "code"), "INVALID_PAYMENT_RESULT", url)
+            XCTAssertEqual(query(of: failURL, "message"), "결제 결과에 주문번호가 없습니다", url)
+            XCTAssertEqual(query(of: failURL, "orderId"), orderId, url)
+        }
+    }
+
+    func test_orderId가_없는_성공_URL의_실패에는_요청한_orderId가_글자_그대로_담긴다() {
+        for requested in ["a=b&c d", "주문-1", "a%3Db", "A_b-1="] {
+            let policy = PaymentNavigationPolicy(resultOrderId: requested, baseURL: nil)
+            guard case .fail(let failURL) = policy.decision(
+                for: URL(string: "tosspayments://success?paymentType=NORMAL")!,
+                toMainFrame: true
+            ) else {
+                XCTFail(requested)
+                continue
+            }
+            XCTAssertEqual(query(of: failURL, "orderId"), requested)
+        }
+    }
+
+    func test_빈_orderId와_다른_orderId가_함께_오는_성공_URL은_받지_않는다() {
+        XCTAssertEqual(decide("tosspayments://success?orderId=&orderId=other"), .cancel)
+        XCTAssertEqual(decide("tosspayments://success?orderId=&orderId=order-20261130"), .cancel)
+    }
+
+    func test_orderId가_없는_성공_URL도_메인_프레임으로_가지_않으면_받지_않는다() {
+        XCTAssertEqual(decide("tosspayments://success?paymentType=NORMAL", toMainFrame: false), .cancel)
+    }
+
+    func test_결과를_받지_않는_WebView는_orderId가_없는_성공_URL도_취소한다() {
+        let url = URL(string: "tosspayments://success?paymentType=NORMAL")!
+        XCTAssertEqual(withoutResult.decision(for: url, toMainFrame: true), .cancel)
     }
 
     func test_orderId가_여러_번_나오는_성공_URL은_받지_않는다() {
@@ -132,12 +175,19 @@ final class PaymentNavigationPolicyTests: XCTestCase {
         XCTAssertEqual(withoutResult.decision(for: fail, toMainFrame: true), .cancel)
     }
 
-    func test_요청_orderId가_비어_있으면_성공_URL은_받지_않고_실패_URL은_받는다() {
+    func test_요청_orderId가_비어_있으면_성공으로_받는_URL은_없고_실패_URL은_받는다() {
         let policy = PaymentNavigationPolicy(resultOrderId: "", baseURL: nil)
         let fail = URL(string: "tosspayments://fail?code=A&message=B")!
         for url in ["tosspayments://success?orderId=", "tosspayments://success"] {
-            XCTAssertEqual(policy.decision(for: URL(string: url)!, toMainFrame: true), .cancel, url)
+            guard case .fail(let failURL) = policy.decision(for: URL(string: url)!, toMainFrame: true) else {
+                XCTFail(url)
+                continue
+            }
+            XCTAssertEqual(query(of: failURL, "code"), "INVALID_PAYMENT_RESULT", url)
+            XCTAssertEqual(query(of: failURL, "orderId"), "", url)
         }
+        let other = URL(string: "tosspayments://success?orderId=other")!
+        XCTAssertEqual(policy.decision(for: other, toMainFrame: true), .cancel)
         XCTAssertEqual(policy.decision(for: fail, toMainFrame: true), .fail(fail))
     }
 
@@ -215,7 +265,12 @@ final class PaymentNavigationPolicyTests: XCTestCase {
         XCTAssertEqual(policy.decision(for: nil, toMainFrame: true), .allow)
     }
 
-    private func decide(_ url: String) -> PaymentNavigationDecision {
-        return policy.decision(for: URL(string: url)!, toMainFrame: true)
+    private func decide(_ url: String, toMainFrame: Bool = true) -> PaymentNavigationDecision {
+        return policy.decision(for: URL(string: url)!, toMainFrame: toMainFrame)
+    }
+
+    private func query(of url: URL, _ name: String) -> String? {
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        return items.first { $0.name == name }?.value
     }
 }

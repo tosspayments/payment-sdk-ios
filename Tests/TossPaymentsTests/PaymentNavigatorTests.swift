@@ -57,6 +57,36 @@ final class PaymentNavigatorTests: XCTestCase {
         XCTAssertEqual(successes, [])
     }
 
+    func test_orderId가_없는_성공_URL은_이동을_취소하고_실패로_한_번_전달한다() {
+        XCTAssertEqual(decide("tosspayments://success?paymentType=NORMAL"), .cancel)
+        XCTAssertEqual(decide("tosspayments://success?paymentType=NORMAL"), .cancel)
+        XCTAssertEqual(decide("tosspayments://success?orderId="), .cancel)
+        XCTAssertEqual(fails.count, 1)
+        XCTAssertEqual(successes, [])
+    }
+
+    func test_orderId가_없는_성공_URL을_실패로_전달한_뒤에_온_성공은_전달하지_않는다() {
+        _ = decide("tosspayments://success?orderId=")
+        _ = decide("tosspayments://success?orderId=order-1&paymentKey=key&amount=1000")
+        XCTAssertEqual(fails.count, 1)
+        XCTAssertEqual(successes, [])
+    }
+
+    func test_성공을_전달한_뒤에_온_orderId가_없는_성공_URL은_전달하지_않는다() {
+        _ = decide("tosspayments://success?orderId=order-1&paymentKey=key&amount=1000")
+        _ = decide("tosspayments://success?paymentType=NORMAL")
+        XCTAssertEqual(successes.count, 1)
+        XCTAssertEqual(fails, [])
+    }
+
+    func test_orderId가_다른_성공_URL은_무시하고_뒤따르는_orderId가_없는_성공_URL은_실패로_전달한다() {
+        _ = decide("tosspayments://success?orderId=other")
+        XCTAssertEqual(fails, [])
+        _ = decide("tosspayments://success?paymentType=NORMAL")
+        XCTAssertEqual(fails.count, 1)
+        XCTAssertEqual(successes, [])
+    }
+
     func test_https는_허용하고_http와_열지_않는_scheme은_취소한다() {
         XCTAssertEqual(decide("https://payment-gateway.tosspayments.com/mobile"), .allow)
         XCTAssertEqual(decide("about:blank", toMainFrame: false), .allow)

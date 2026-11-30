@@ -202,20 +202,3 @@ private final class DelegateSpy: TossPaymentsDelegate {
         fails.append(fail)
     }
 }
-
-private final class MainFrameNavigationAction: WKNavigationAction {
-    private static let mainFrame = MainFrameInfo()
-    private let navigationRequest: URLRequest
-
-    init(url: URL) {
-        navigationRequest = URLRequest(url: url)
-        super.init()
-    }
-
-    override var request: URLRequest { navigationRequest }
-    override var targetFrame: WKFrameInfo? { MainFrameNavigationAction.mainFrame }
-}
-
-private final class MainFrameInfo: WKFrameInfo {
-    override var isMainFrame: Bool { true }
-}

@@ -1,4 +1,3 @@
-import ObjectiveC
 import WebKit
 import XCTest
 @testable import TossPayments
@@ -34,45 +33,4 @@ final class TossPaymentsViewControllerTests: XCTestCase {
         XCTAssertEqual(fails.map { $0.errorMessage }, ["주문번호 형식이 맞지 않습니다"])
         XCTAssertEqual(fails.map { $0.orderId }, ["order-1"])
     }
-}
-
-private enum RegisteredScriptHandlers {
-    static var byName: [String: WKScriptMessageHandler] = [:]
-
-    static func record(while register: () -> Void) -> [String: WKScriptMessageHandler] {
-        byName = [:]
-        exchangeAdd()
-        defer { exchangeAdd() }
-        register()
-        return byName
-    }
-
-    private static func exchangeAdd() {
-        guard let original = class_getInstanceMethod(
-            WKUserContentController.self,
-            #selector(WKUserContentController.add(_:name:))
-        ), let recording = class_getInstanceMethod(
-            WKUserContentController.self,
-            #selector(WKUserContentController.recordingAdd(_:name:))
-        ) else { return }
-        method_exchangeImplementations(original, recording)
-    }
-}
-
-private extension WKUserContentController {
-    @objc func recordingAdd(_ handler: WKScriptMessageHandler, name: String) {
-        RegisteredScriptHandlers.byName[name] = handler
-        recordingAdd(handler, name: name)
-    }
-}
-
-private final class PageMessage: WKScriptMessage {
-    private let messageBody: Any
-
-    init(body: Any) {
-        messageBody = body
-        super.init()
-    }
-
-    override var body: Any { messageBody }
 }

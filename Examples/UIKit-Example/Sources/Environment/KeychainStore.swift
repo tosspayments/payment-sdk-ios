@@ -18,7 +18,10 @@ enum KeychainStore {
         var item = query
         item[kSecValueData as String] = Data(value.utf8)
         item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-        SecItemAdd(item as CFDictionary, nil)
+        let status = SecItemAdd(item as CFDictionary, nil)
+        if status != errSecSuccess {
+            Logger.debug("Keychain 저장 실패: \(key) (\(status))")
+        }
     }
 
     private static func baseQuery(forKey key: String) -> [String: Any] {

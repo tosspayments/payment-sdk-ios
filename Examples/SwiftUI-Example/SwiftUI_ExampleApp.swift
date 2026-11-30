@@ -9,7 +9,7 @@
 import SwiftUI
 
 @main
-struct SwiftUI_ExampleApp: App {
+struct SwiftUIExampleApp: App {
     var body: some Scene {
         WindowGroup {
             TossPaymentsContentView()

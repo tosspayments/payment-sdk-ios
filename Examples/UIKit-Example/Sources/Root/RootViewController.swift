@@ -9,7 +9,7 @@
 import UIKit
 
 final class RootViewController: ViewController {
-    private lazy var 클라이언트키화면: TextField = {
+    private lazy var clientKeyField: TextField = {
         let textField = TextField()
         textField.title = "Client Key"
         textField.text = Environment.clientKey
@@ -18,7 +18,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 커스터머키화면: TextField = {
+    private lazy var customerKeyField: TextField = {
         let textField = TextField()
         textField.title = "Customer Key"
         textField.text = Environment.customerKey
@@ -27,7 +27,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 브랜드키리다이렉트화면: TextField = {
+    private lazy var redirectURLField: TextField = {
         let textField = TextField()
         textField.title = "Redirect URL"
         textField.text = Environment.brandPayRedirectURL
@@ -36,7 +36,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 국가화면: TextField = {
+    private lazy var countryField: TextField = {
         let textField = TextField()
         textField.title = "Country"
         textField.text = Environment.countryName
@@ -45,7 +45,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 통화화면: TextField = {
+    private lazy var currencyField: TextField = {
         let textField = TextField()
         textField.title = "Currency"
         textField.text = Environment.currencyName
@@ -54,7 +54,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 스테이지화면: TextField = {
+    private lazy var stageField: TextField = {
         let textField = TextField()
         textField.title = "Stage"
         textField.text = Environment.stage
@@ -63,7 +63,7 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 배리언트키화면: TextField = {
+    private lazy var variantKeyField: TextField = {
         let textField = TextField()
         textField.title = "Variant Key"
         textField.text = Environment.variantKey
@@ -72,39 +72,39 @@ final class RootViewController: ViewController {
         return textField
     }()
     
-    private lazy var 테스트키리셋 = Button()
-    private lazy var 일반결제버튼 = Button()
-    private lazy var 위젯버튼 = Button()
-    private lazy var 오버레이로그화면버튼 = Button()
-    private lazy var 알리페이 = Button()
+    private lazy var resetButton = Button()
+    private lazy var paymentButton = Button()
+    private lazy var widgetButton = Button()
+    private lazy var overlayLogButton = Button()
+    private lazy var alipayButton = Button()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        stackView.addArrangedSubview(클라이언트키화면)
-        stackView.addArrangedSubview(커스터머키화면)
-        stackView.addArrangedSubview(브랜드키리다이렉트화면)
-        stackView.addArrangedSubview(국가화면)
-        stackView.addArrangedSubview(통화화면)
-        stackView.addArrangedSubview(스테이지화면)
-        stackView.addArrangedSubview(배리언트키화면)
-        stackView.addArrangedSubview(테스트키리셋)
-        stackView.addArrangedSubview(일반결제버튼)
-        stackView.addArrangedSubview(위젯버튼)
-        stackView.addArrangedSubview(오버레이로그화면버튼)
-        stackView.addArrangedSubview(알리페이)
+        stackView.addArrangedSubview(clientKeyField)
+        stackView.addArrangedSubview(customerKeyField)
+        stackView.addArrangedSubview(redirectURLField)
+        stackView.addArrangedSubview(countryField)
+        stackView.addArrangedSubview(currencyField)
+        stackView.addArrangedSubview(stageField)
+        stackView.addArrangedSubview(variantKeyField)
+        stackView.addArrangedSubview(resetButton)
+        stackView.addArrangedSubview(paymentButton)
+        stackView.addArrangedSubview(widgetButton)
+        stackView.addArrangedSubview(overlayLogButton)
+        stackView.addArrangedSubview(alipayButton)
         
-        테스트키리셋.title = "리셋"
-        일반결제버튼.title = "일반결제 테스트"
-        위젯버튼.title = "위젯 테스트"
-        오버레이로그화면버튼.title = "로그 토글"
-        알리페이.title = "알리페이"
+        resetButton.title = "리셋"
+        paymentButton.title = "일반결제 테스트"
+        widgetButton.title = "위젯 테스트"
+        overlayLogButton.title = "로그 토글"
+        alipayButton.title = "알리페이"
         
-        테스트키리셋.addTarget(self, action: #selector(resetClientKey), for: .touchUpInside)
-        일반결제버튼.addTarget(self, action: #selector(일반결제실행), for: .touchUpInside)
-        위젯버튼.addTarget(self, action: #selector(위젯실행), for: .touchUpInside)
-        오버레이로그화면버튼.addTarget(self, action: #selector(오버레이로그화면토글), for: .touchUpInside)
-        알리페이.addTarget(self, action: #selector(알리페이실행), for: .touchUpInside)
+        resetButton.addTarget(self, action: #selector(resetClientKey), for: .touchUpInside)
+        paymentButton.addTarget(self, action: #selector(일반결제실행), for: .touchUpInside)
+        widgetButton.addTarget(self, action: #selector(위젯실행), for: .touchUpInside)
+        overlayLogButton.addTarget(self, action: #selector(오버레이로그화면토글), for: .touchUpInside)
+        alipayButton.addTarget(self, action: #selector(showAlipay), for: .touchUpInside)
     }
     
     // swiftlint:disable:next identifier_name
@@ -117,7 +117,7 @@ final class RootViewController: ViewController {
         navigationController?.pushViewController(PaymentWidgetViewController(), animated: true)
     }
     
-    @objc func 알리페이실행() {
+    @objc func showAlipay() {
         navigationController?.pushViewController(AlipayViewController(), animated: true)
     }
     
@@ -130,19 +130,19 @@ final class RootViewController: ViewController {
         guard let superview = (sender as? UITextField)?.superview else { return }
         guard let text = (sender as? UITextField)?.text else { return }
         switch superview {
-        case 클라이언트키화면:
+        case clientKeyField:
             Environment.clientKey = text
-        case 커스터머키화면:
+        case customerKeyField:
             Environment.customerKey = text
-        case 브랜드키리다이렉트화면:
+        case redirectURLField:
             Environment.brandPayRedirectURL = text
-        case 국가화면:
+        case countryField:
             Environment.countryName = text
-        case 통화화면:
+        case currencyField:
             Environment.currencyName = text
-        case 스테이지화면:
+        case stageField:
             Environment.stage = text
-        case 배리언트키화면:
+        case variantKeyField:
             Environment.variantKey = text
         default:
             break
@@ -150,19 +150,19 @@ final class RootViewController: ViewController {
     }
     
     @objc func resetClientKey() {
-        클라이언트키화면.text = Environment.Constant.defaultClientKey
+        clientKeyField.text = Environment.Constant.defaultClientKey
         Environment.clientKey = Environment.Constant.defaultClientKey
         Environment.customerKey = Environment.Constant.defaultCustomerKey
-        커스터머키화면.text = Environment.customerKey
-        브랜드키리다이렉트화면.text = Environment.Constant.defaultBrandpayRedirectURL
+        customerKeyField.text = Environment.customerKey
+        redirectURLField.text = Environment.Constant.defaultBrandpayRedirectURL
         Environment.brandPayRedirectURL = Environment.Constant.defaultBrandpayRedirectURL
-        국가화면.text = Environment.Constant.defaultCountryName
+        countryField.text = Environment.Constant.defaultCountryName
         Environment.currencyName = Environment.Constant.defaultCountryName
-        통화화면.text = Environment.Constant.defaultCurrencyName
+        currencyField.text = Environment.Constant.defaultCurrencyName
         Environment.currencyName = Environment.Constant.defaultCurrencyName
-        스테이지화면.text = Environment.Constant.defaultStage
+        stageField.text = Environment.Constant.defaultStage
         Environment.stage = Environment.Constant.defaultStage
-        배리언트키화면.text = Environment.Constant.defaultVariantKey
+        variantKeyField.text = Environment.Constant.defaultVariantKey
         Environment.variantKey = Environment.Constant.defaultVariantKey
     }
 }

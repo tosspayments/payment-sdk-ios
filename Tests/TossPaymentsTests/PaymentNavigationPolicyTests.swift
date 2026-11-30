@@ -20,8 +20,9 @@ final class PaymentNavigationPolicyTests: XCTestCase {
     }
 
     func test_실패_URL은_orderId가_없거나_달라도_실패로_받는다() {
-        XCTAssertEqual(decide("tosspayments://fail?code=A&message=B"), .fail(URL(string: "tosspayments://fail?code=A&message=B")!))
-        XCTAssertEqual(decide("tosspayments://fail?orderId=other"), .fail(URL(string: "tosspayments://fail?orderId=other")!))
+        for url in ["tosspayments://fail?code=A&message=B", "tosspayments://fail?orderId=other"] {
+            XCTAssertEqual(decide(url), .fail(URL(string: url)!), url)
+        }
     }
 
     func test_orderId가_요청과_다른_성공_URL은_받지_않는다() {
@@ -50,7 +51,8 @@ final class PaymentNavigationPolicyTests: XCTestCase {
         ]
         for orderId in orderIds {
             let policy = PaymentNavigationPolicy(resultOrderId: orderId, baseURL: nil)
-            let url = URL(string: "tosspayments://success?paymentType=NORMAL&orderId=\(orderId)&paymentKey=key&amount=1000")!
+            let query = "paymentType=NORMAL&orderId=\(orderId)&paymentKey=key&amount=1000"
+            let url = URL(string: "tosspayments://success?\(query)")!
             XCTAssertEqual(policy.decision(for: url, toMainFrame: true), .success(url), orderId)
         }
     }
@@ -133,13 +135,20 @@ final class PaymentNavigationPolicyTests: XCTestCase {
     func test_요청_orderId가_비어_있으면_성공_URL은_받지_않고_실패_URL은_받는다() {
         let policy = PaymentNavigationPolicy(resultOrderId: "", baseURL: nil)
         let fail = URL(string: "tosspayments://fail?code=A&message=B")!
-        XCTAssertEqual(policy.decision(for: URL(string: "tosspayments://success?orderId=")!, toMainFrame: true), .cancel)
-        XCTAssertEqual(policy.decision(for: URL(string: "tosspayments://success")!, toMainFrame: true), .cancel)
+        for url in ["tosspayments://success?orderId=", "tosspayments://success"] {
+            XCTAssertEqual(policy.decision(for: URL(string: url)!, toMainFrame: true), .cancel, url)
+        }
         XCTAssertEqual(policy.decision(for: fail, toMainFrame: true), .fail(fail))
     }
 
     func test_https와_about은_어느_프레임에서나_허용한다() {
-        for url in ["https://payment-gateway.tosspayments.com/mobile", "HTTPS://card.example.com/auth", "about:blank", "about:srcdoc"] {
+        let urls = [
+            "https://payment-gateway.tosspayments.com/mobile",
+            "HTTPS://card.example.com/auth",
+            "about:blank",
+            "about:srcdoc"
+        ]
+        for url in urls {
             XCTAssertEqual(decide(url), .allow, url)
             XCTAssertEqual(policy.decision(for: URL(string: url)!, toMainFrame: false), .allow, url)
             XCTAssertEqual(withoutResult.decision(for: URL(string: url)!, toMainFrame: true), .allow, url)
@@ -154,7 +163,8 @@ final class PaymentNavigationPolicyTests: XCTestCase {
     }
 
     func test_baseURL이_http이면_같은_출처의_http만_허용한다() {
-        let policy = PaymentNavigationPolicy(resultOrderId: orderId, baseURL: URL(string: "http://localhost:3000/callback"))
+        let baseURL = URL(string: "http://localhost:3000/callback")
+        let policy = PaymentNavigationPolicy(resultOrderId: orderId, baseURL: baseURL)
         func decide(_ url: String) -> PaymentNavigationDecision {
             return policy.decision(for: URL(string: url)!, toMainFrame: true)
         }

@@ -70,7 +70,13 @@ final class JavaScriptLiteralTests: XCTestCase {
             var calls = [];
             function TossPayments(key) {
                 calls.push(key);
-                return { requestPayment: function (method, info) { calls.push(method); calls.push(info.orderName); calls.push(info.successUrl); } };
+                return {
+                    requestPayment: function (method, info) {
+                        calls.push(method);
+                        calls.push(info.orderName);
+                        calls.push(info.successUrl);
+                    }
+                };
             }
             """)
             context.evaluateScript(service.requestPaymentJavascript)
@@ -89,8 +95,19 @@ final class JavaScriptLiteralTests: XCTestCase {
             paymentMethod: .가상계좌,
             paymentInfo: DefaultPaymentInfo(amount: 1000, orderId: "order-1", orderName: "주문")
         )
-        XCTAssertTrue(service.requestPaymentJavascript.contains("TossPayments(\"test_ck_abc123\")"))
-        XCTAssertTrue(service.requestPaymentJavascript.contains("requestPayment(\"가상계좌\", {"))
+        let context = JSContext()!
+        context.evaluateScript("""
+        var calls = [];
+        function TossPayments(key) {
+            calls.push(key);
+            return { requestPayment: function (method, info) { calls.push(method); calls.push(info.orderId); } };
+        }
+        """)
+        context.evaluateScript(service.requestPaymentJavascript)
+        XCTAssertNil(context.exception)
+        XCTAssertEqual(context.evaluateScript("calls[0]")?.toString(), "test_ck_abc123")
+        XCTAssertEqual(context.evaluateScript("calls[1]")?.toString(), "가상계좌")
+        XCTAssertEqual(context.evaluateScript("calls[2]")?.toString(), "order-1")
     }
 
     @available(*, deprecated)
@@ -101,7 +118,7 @@ final class JavaScriptLiteralTests: XCTestCase {
                 let context = JSContext()!
                 context.evaluateScript("""
                 var calls = [];
-                    function PaymentWidget(clientKey, customerKey, options) {
+                function PaymentWidget(clientKey, customerKey, options) {
                     calls.push(clientKey);
                     calls.push(customerKey);
                     return {

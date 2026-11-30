@@ -38,6 +38,7 @@ public final class AgreementWidget: WKWebView, PaymentWidgetComponent {
     required init?(coder: NSCoder) {
         navigationOnlyDelegate = NavigationOnlyDelegate(baseURL: nil)
         super.init(coder: coder)
+        navigationDelegate = navigationOnlyDelegate
     }
 
     public override var intrinsicContentSize: CGSize {

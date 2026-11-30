@@ -28,14 +28,14 @@ extension PaymentWidget {
     @available(*, deprecated, message: "use paymentMethodSource")
     var legacyPaymentMethodSource: String {
         return """
-                const widget = PaymentWidget(\(JavaScriptLiteral.string(clientKey)), \(JavaScriptLiteral.string(customerKey)), \(optionsObject));
+                \(widgetInitializerSource)
                 const { updateAmount } = widget.renderPaymentMethods('#payment-method', \(amount), \(methodWidgetOptionsObject));
                 """
     }
     
     var paymentMethodSource: String {
         return """
-                const widget = PaymentWidget(\(JavaScriptLiteral.string(clientKey)), \(JavaScriptLiteral.string(customerKey)), \(optionsObject));
+                \(widgetInitializerSource)
                 const paymentMethodWidget = widget.renderPaymentMethods('#payment-method', \(methodWidgetAmountObjectString), \(methodWidgetOptionsObject));
                 const { updateAmount } = paymentMethodWidget;
                 """
@@ -43,9 +43,15 @@ extension PaymentWidget {
     
     var agreementSource: String {
         return """
-                const widget = PaymentWidget(\(JavaScriptLiteral.string(clientKey)), \(JavaScriptLiteral.string(customerKey)), \(optionsObject));
+                \(widgetInitializerSource)
                 widget.renderAgreement('#agreement');
                 """
         
+    }
+
+    private var widgetInitializerSource: String {
+        let client = JavaScriptLiteral.string(clientKey)
+        let customer = JavaScriptLiteral.string(customerKey)
+        return "const widget = PaymentWidget(\(client), \(customer), \(optionsObject));"
     }
 }

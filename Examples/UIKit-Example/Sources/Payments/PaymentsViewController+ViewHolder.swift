@@ -10,32 +10,32 @@ import UIKit
 
 extension PaymentsViewController {
     class ViewHolder {
-        var 입력한결제수단레이블: UILabel!
-        var 입력한결제정보레이블: UILabel!
+        var paymentMethodLabel: UILabel!
+        var paymentInfoLabel: UILabel!
         var pickerView: UIPickerView!
         var button: UIButton!
         
         func installViews(at view: UIView) {
-            let 입력한결제수단레이블 = UILabel()
-            입력한결제수단레이블.translatesAutoresizingMaskIntoConstraints = false
-            view.addSubview(입력한결제수단레이블)
+            let paymentMethodLabel = UILabel()
+            paymentMethodLabel.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(paymentMethodLabel)
             NSLayoutConstraint.activate([
-                입력한결제수단레이블.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-                입력한결제수단레이블.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-                입력한결제수단레이블.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24)
+                paymentMethodLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
+                paymentMethodLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
+                paymentMethodLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24)
             ])
-            self.입력한결제수단레이블 = 입력한결제수단레이블
+            self.paymentMethodLabel = paymentMethodLabel
             
-            let 입력한결제정보레이블 = UILabel()
-            입력한결제정보레이블.translatesAutoresizingMaskIntoConstraints = false
-            입력한결제정보레이블.numberOfLines = 0
-            view.addSubview(입력한결제정보레이블)
+            let paymentInfoLabel = UILabel()
+            paymentInfoLabel.translatesAutoresizingMaskIntoConstraints = false
+            paymentInfoLabel.numberOfLines = 0
+            view.addSubview(paymentInfoLabel)
             NSLayoutConstraint.activate([
-                입력한결제정보레이블.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-                입력한결제정보레이블.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-                입력한결제정보레이블.topAnchor.constraint(equalTo: 입력한결제수단레이블.bottomAnchor, constant: 8)
+                paymentInfoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
+                paymentInfoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
+                paymentInfoLabel.topAnchor.constraint(equalTo: paymentMethodLabel.bottomAnchor, constant: 8)
             ])
-            self.입력한결제정보레이블 = 입력한결제정보레이블
+            self.paymentInfoLabel = paymentInfoLabel
             
             let pickerView = UIPickerView()
             view.addSubview(pickerView)
@@ -43,7 +43,7 @@ extension PaymentsViewController {
             NSLayoutConstraint.activate([
                 pickerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
                 pickerView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                입력한결제정보레이블.bottomAnchor.constraint(lessThanOrEqualTo: pickerView.topAnchor)
+                paymentInfoLabel.bottomAnchor.constraint(lessThanOrEqualTo: pickerView.topAnchor)
             ])
             self.pickerView = pickerView
             

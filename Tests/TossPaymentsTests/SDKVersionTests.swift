@@ -8,7 +8,8 @@ final class SDKVersionTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
             .appendingPathComponent("version")
-        let version = try String(contentsOf: versionFile, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+        let version = try String(contentsOf: versionFile, encoding: .utf8)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
         XCTAssertEqual(PaymentWidget.Environment().sdkVersion, version)
     }
 }

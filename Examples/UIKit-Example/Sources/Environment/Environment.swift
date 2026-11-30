@@ -37,13 +37,11 @@ public final class Environment {
         static let defaultVariantKey = "DEFAULT"
     }
     
-    // swiftlint:disable:next line_length
     static var clientKey: String = KeychainStore.string(forKey: "TossPayments.ClientKey") ?? Constant.defaultClientKey {
         didSet {
             KeychainStore.set(clientKey, forKey: "TossPayments.ClientKey")
         }
     }
-    // swiftlint:disable:next line_length
     static var customerKey: String = storedCustomerKey() {
         didSet {
             KeychainStore.set(customerKey, forKey: "TossPayments.CustomerKey")

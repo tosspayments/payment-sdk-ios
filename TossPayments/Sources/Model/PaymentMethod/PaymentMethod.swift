@@ -8,6 +8,7 @@
 import Foundation
 
 public enum PaymentMethod: Hashable, Codable, CaseIterable, RawRepresentable {
+    // swiftlint:disable identifier_name
     case 카드
     case 계좌
     case 토스페이
@@ -28,6 +29,7 @@ public enum PaymentMethod: Hashable, Codable, CaseIterable, RawRepresentable {
     case BOOK_GIFT_CERTIFICATE
     case GAME_GIFT_CERTIFICATE
     case FOREIGN_EASY_PAY
+    // swiftlint:enable identifier_name
 
     case custom(method: String)
 

@@ -25,22 +25,22 @@ struct ContentView: View {
     @State private var showingResultAlert: Bool = false
     @State private var resultInfo: (title: String, message: String)?
     
-    @State private var 입력한결제수단: PaymentMethod = .카드
-    @State private var 입력한결제정보: PaymentInfo = Constants.테스트결제정보
+    @State private var selectedPaymentMethod: PaymentMethod = .카드
+    @State private var selectedPaymentInfo: PaymentInfo = Constants.테스트결제정보
     
-    var 입력한결제정보레이블텍스트: String {
+    var paymentInfoLabelText: String {
         """
         입력한 결제정보:
-        \(입력한결제정보.orderedInfo)
+        \(selectedPaymentInfo.orderedInfo)
         """
     }
     
     var body: some View {
-        Text("입력한 결제수단: \(입력한결제수단.rawValue)")
+        Text("입력한 결제수단: \(selectedPaymentMethod.rawValue)")
             .padding()
-        Text(입력한결제정보레이블텍스트)
+        Text(paymentInfoLabelText)
             .padding()
-        Picker("결제수단 입력", selection: $입력한결제수단) {
+        Picker("결제수단 입력", selection: $selectedPaymentMethod) {
             ForEach(PaymentMethod.allCases, id: \.self) {
                 Text($0.rawValue)
             }
@@ -53,8 +53,8 @@ struct ContentView: View {
         .popover(isPresented: $showingTossPayments, content: {
             TossPaymentsView(
                 clientKey: Constants.clientKey,
-                paymentMethod: 입력한결제수단,
-                paymentInfo: 입력한결제정보,
+                paymentMethod: selectedPaymentMethod,
+                paymentInfo: selectedPaymentInfo,
                 isPresented: $showingTossPayments
             )
             .onSuccess { (paymentKey: String, orderId: String, amount: Int64) in

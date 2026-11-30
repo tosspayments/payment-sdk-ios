@@ -65,9 +65,11 @@ extension TossPaymentsService {
     }
     
     var requestPaymentJavascript: String {
+        let method = JavaScriptLiteral.string(paymentMethod.rawValue)
+        let info = paymentInfo.requestJSONString ?? ""
         let javascriptString = """
         var tossPayments = TossPayments(\(JavaScriptLiteral.string(clientKey)));
-        tossPayments.requestPayment(\(JavaScriptLiteral.string(paymentMethod.rawValue)), \(paymentInfo.requestJSONString ?? ""));
+        tossPayments.requestPayment(\(method), \(info));
         """
         return javascriptString
     }

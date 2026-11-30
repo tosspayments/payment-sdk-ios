@@ -45,11 +45,15 @@ final class TossPaymentsEnvironmentTests: XCTestCase {
 
         TossPaymentsEnvironment.stage = "beta"
         XCTAssertTrue(service.htmlString.contains("<script src=\"https://js.tosspayments.com/beta\"></script>"))
-        XCTAssertTrue(widget.htmlString.contains("<script src=\"https://js.tosspayments.com/beta/payment-widget\"></script>"))
+        XCTAssertTrue(
+            widget.htmlString.contains("<script src=\"https://js.tosspayments.com/beta/payment-widget\"></script>")
+        )
 
         TossPaymentsEnvironment.stage = "example.com/v1"
         XCTAssertTrue(service.htmlString.contains("<script src=\"https://js.tosspayments.com/v1\"></script>"))
-        XCTAssertTrue(widget.htmlString.contains("<script src=\"https://js.tosspayments.com/v1/payment-widget\"></script>"))
+        XCTAssertTrue(
+            widget.htmlString.contains("<script src=\"https://js.tosspayments.com/v1/payment-widget\"></script>")
+        )
         XCTAssertFalse(service.htmlString.contains("example.com"))
         XCTAssertFalse(widget.htmlString.contains("example.com"))
     }

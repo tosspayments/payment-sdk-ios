@@ -24,7 +24,7 @@ extension PaymentsViewController: UIPickerViewDelegate {
         if row >= PaymentMethod.allCases.count {
             showAlertForInputCustomMethod()
         } else {
-            입력한결제수단 = PaymentMethod.allCases[row]
+            selectedPaymentMethod = PaymentMethod.allCases[row]
         }
     }
 }

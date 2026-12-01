@@ -40,7 +40,7 @@ public final class PaymentWidgetViewController: ViewController {
             brandpay: PaymentWidget.BrandPay(redirectURL: Environment.brandPayRedirectURL)
         )
     )
-    private lazy var 빈화면 = UIView()
+    private lazy var spacerView = UIView()
     
     private lazy var button = UIButton()
     
@@ -87,7 +87,7 @@ public final class PaymentWidgetViewController: ViewController {
         stackView.addArrangedSubview(subOrderMerchantDetailAddressInputField)
         stackView.addArrangedSubview(subOrderNameInputField)
         stackView.addArrangedSubview(paymentMethodWidget)
-        stackView.addArrangedSubview(빈화면)
+        stackView.addArrangedSubview(spacerView)
         stackView.addArrangedSubview(agreementWidget)
         
         amountInputField.title = "amount (원)"
@@ -123,9 +123,9 @@ public final class PaymentWidgetViewController: ViewController {
         widget.agreementWidget?.widgetStatusDelegate = self
         
         NSLayoutConstraint.activate([
-            빈화면.heightAnchor.constraint(equalToConstant: 200)
+            spacerView.heightAnchor.constraint(equalToConstant: 200)
         ])
-        빈화면.backgroundColor = .lightGray
+        spacerView.backgroundColor = .lightGray
     }
     
     @objc func requestPayment() {
@@ -247,7 +247,7 @@ extension PaymentWidgetViewController: TossPaymentsWidgetStatusDelegate {
     }
     
     public func didReceiveFail(_ name: String, fail: TossPaymentsResult.Fail) {
-        Logger.debug("didReceiveFail \(name), \(fail)")
+        Logger.debug("didReceiveFail \(name), \(fail.errorCode)")
     }
 }
 

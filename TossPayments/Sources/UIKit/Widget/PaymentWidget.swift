@@ -69,6 +69,9 @@ public final class PaymentWidget: NSObject, HandleURLResult {
         return url
     }
     var orderId: String = ""
+    private var agreementStatusDelegate: TossPaymentsWidgetStatusDelegate? {
+        return agreementWidget?.widgetStatusDelegate ?? paymentMethodWidget?.widgetStatusDelegate
+    }
     
     // MARK: Public properties
     public weak var delegate: TossPaymentsDelegate?
@@ -98,7 +101,7 @@ public final class PaymentWidget: NSObject, HandleURLResult {
 
     // MARK: Public methods
     public func renderPaymentMethods(amount: PaymentMethodWidget.Amount, options: PaymentMethodWidget.Options? = nil) -> PaymentMethodWidget {
-        let paymentMethodWidget = PaymentMethodWidget()
+        let paymentMethodWidget = PaymentMethodWidget(baseURL: baseURL)
         self.methodWidgetAmount = amount
         self.methodWidgetOptions = options
         
@@ -142,7 +145,7 @@ public final class PaymentWidget: NSObject, HandleURLResult {
         amount: Double,
         options: PaymentMethodWidget.Options? = nil
     ) -> PaymentMethodWidget {
-        let paymentMethodWidget = PaymentMethodWidget()
+        let paymentMethodWidget = PaymentMethodWidget(baseURL: baseURL)
         self.amount = amount
         self.methodWidgetOptions = options
         
@@ -182,11 +185,11 @@ public final class PaymentWidget: NSObject, HandleURLResult {
     }
     
     public func renderAgreement() -> AgreementWidget {
-        let agreementWidget = AgreementWidget()
+        let agreementWidget = AgreementWidget(baseURL: baseURL)
         agreementWidget.configuration.userContentController.addUserScript(agreementScript)
         agreementWidget.configuration.userContentController.add(
             ErrorHandler({ [weak self] fail in
-                self?.paymentMethodWidget?.widgetStatusDelegate?.didReceiveFail("agreement", fail: fail)
+                self?.agreementStatusDelegate?.didReceiveFail("agreement", fail: fail)
             }),
             name: ScriptName.error.rawValue,
             allowedOrigin: baseURL

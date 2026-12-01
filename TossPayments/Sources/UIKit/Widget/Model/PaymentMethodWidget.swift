@@ -21,9 +21,13 @@ public final class PaymentMethodWidget: WKWebView, PaymentWidgetComponent {
         }
     }
     
-    init() {
+    private let navigationOnlyDelegate: NavigationOnlyDelegate
+
+    init(baseURL: URL) {
+        navigationOnlyDelegate = NavigationOnlyDelegate(baseURL: baseURL)
         super.init(frame: .zero, configuration: WKWebViewConfiguration())
         uiDelegate = self
+        navigationDelegate = navigationOnlyDelegate
 #if DEBUG && swift(>=5.8)
         if #available(iOS 16.4, *) {
             isInspectable = true
@@ -32,7 +36,9 @@ public final class PaymentMethodWidget: WKWebView, PaymentWidgetComponent {
     }
     
     required init?(coder: NSCoder) {
+        navigationOnlyDelegate = NavigationOnlyDelegate(baseURL: nil)
         super.init(coder: coder)
+        navigationDelegate = navigationOnlyDelegate
     }
     
     public override var intrinsicContentSize: CGSize {

@@ -17,6 +17,11 @@ let package = Package(
         .target(
             name: "TossPayments",
             path: "TossPayments/Sources"
+        ),
+        .testTarget(
+            name: "TossPaymentsTests",
+            dependencies: ["TossPayments"],
+            path: "Tests/TossPaymentsTests"
         )
     ],
     swiftLanguageVersions: [.v5]

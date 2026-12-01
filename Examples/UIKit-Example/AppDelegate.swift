@@ -16,6 +16,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
+        Environment.removeKeysFromUserDefaults()
         let window = UIWindow()
         window.rootViewController = UINavigationController(rootViewController: RootViewController())
         window.makeKeyAndVisible()
@@ -33,7 +34,7 @@ extension AppDelegate {
         open url: URL,
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
-        Logger.debug("open URL : " + url.absoluteString)
+        Logger.debug("open URL : \(url.scheme ?? "")://\(url.host ?? "")")
         var scheme = url.scheme
         var host = url.host
         var relativePath = url.relativePath

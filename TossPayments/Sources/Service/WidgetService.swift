@@ -21,10 +21,14 @@ class WidgetService: NSObject, PaymentServiceProtocol {
         self.htmlString = htmlString
         self.baseURL = baseURL
         self.orderId = orderId
+        self.navigator = PaymentNavigator(
+            policy: PaymentNavigationPolicy(resultOrderId: orderId, baseURL: baseURL)
+        )
     }
     
     var failURLHandler: ((URL) -> Void)?
     var successURLHandler: ((URL) -> Void)?
+    private let navigator: PaymentNavigator
 }
 
 extension WidgetService: WKNavigationDelegate {
@@ -41,19 +45,11 @@ extension WidgetService: WKNavigationDelegate {
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
-        //  FailURL 혹은 SuccessURL 처리
-        if handleResult(with: navigationAction) {
-            decisionHandler(.cancel)
-            return
-        }
-        
-        // https 이외의 action 처리
-        if handleActionExceptHTTP(with: navigationAction) {
-            decisionHandler(.cancel)
-            return
-        }
-        
-        decisionHandler(.allow)
+        decisionHandler(navigator.actionPolicy(
+            for: navigationAction,
+            onSuccess: successURLHandler,
+            onFail: failURLHandler
+        ))
     }
     
     func webView(
@@ -64,43 +60,6 @@ extension WidgetService: WKNavigationDelegate {
 }
 
 extension WidgetService {
-    
-    private func handleResult(with navigationAction: WKNavigationAction) -> Bool {
-        guard let url = navigationAction.request.url else { return false }
-        let urlString = url.absoluteString
-        
-        if urlString.hasPrefix(WebConstants.failURL) {
-            failURLHandler?(url)
-            return true
-        } else if urlString.hasPrefix(WebConstants.successURL) {
-            successURLHandler?(url)
-            return true
-        }
-        
-        return false
-    }
-    
-    private func handleActionExceptHTTP(with navigationAction: WKNavigationAction) -> Bool {
-        guard let url = navigationAction.request.url else { return false }
-        guard !(url.scheme?.hasPrefix("http") ?? false) else { return false }
-        guard url.scheme != "about" else { return false }
-        let app = UIApplication.shared
-        app.open(url, options: [:]) { success in
-                if !success {
-                    self.handleUnInstalledApp(scheme: url.scheme)
-                }
-            }
-        return true
-    }
-    
-    private func handleUnInstalledApp(scheme: String?) {
-        guard let scheme = scheme,
-        let appStoreURLString = AppSchemeManager.appStoreUrlFrom(scheme: scheme),
-        let appStoreURL = URL(string: appStoreURLString) else {
-            return
-        }
-        UIApplication.shared.open(appStoreURL)
-    }
     
     private func handleError(_ error: Error) {
         let errorCode = (error as NSError).code

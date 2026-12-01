@@ -20,21 +20,21 @@ private enum Constants {
 }
 
 class PaymentsViewController: UIViewController {
-    var 입력한결제수단: PaymentMethod? {
+    var selectedPaymentMethod: PaymentMethod? {
         didSet {
-            guard let 입력한결제수단 = 입력한결제수단 else { return}
-            let 입력한결제수단레이블텍스트: String = "입력한 결제수단: \(입력한결제수단.rawValue)"
-            viewHolder.입력한결제수단레이블.text = 입력한결제수단레이블텍스트
+            guard let selectedPaymentMethod = selectedPaymentMethod else { return}
+            let paymentMethodLabelText: String = "입력한 결제수단: \(selectedPaymentMethod.rawValue)"
+            viewHolder.paymentMethodLabel.text = paymentMethodLabelText
         }
     }
-    var 입력한결제정보: PaymentInfo? {
+    var selectedPaymentInfo: PaymentInfo? {
         didSet {
-            guard let 입력한결제정보 = 입력한결제정보 else { return }
-            let 입력한결제정보레이블텍스트: String = """
+            guard let selectedPaymentInfo = selectedPaymentInfo else { return }
+            let paymentInfoLabelText: String = """
                 입력한 결제정보:
-                \(입력한결제정보.orderedInfo)
+                \(selectedPaymentInfo.orderedInfo)
                 """
-            viewHolder.입력한결제정보레이블.text = 입력한결제정보레이블텍스트 
+            viewHolder.paymentInfoLabel.text = paymentInfoLabelText
         }
     }
     
@@ -55,8 +55,8 @@ class PaymentsViewController: UIViewController {
         
         viewHolder.button.addTarget(self, action: #selector(didTabActionButton(_:)), for: .touchUpInside)
         
-        입력한결제수단 = PaymentMethod.allCases.first
-        입력한결제정보 = Constants.테스트결제정보
+        selectedPaymentMethod = PaymentMethod.allCases.first
+        selectedPaymentInfo = Constants.테스트결제정보
     }
 
     @objc func didTabActionButton(_ sender: Any) {
@@ -64,21 +64,18 @@ class PaymentsViewController: UIViewController {
     }
     
     func requestTossPayments() {
-        guard let 입력한결제수단 = 입력한결제수단,
-              !입력한결제수단.rawValue.isEmpty else {
+        guard let selectedPaymentMethod = selectedPaymentMethod,
+              !selectedPaymentMethod.rawValue.isEmpty else {
             showAlertEmpty결제수단()
             return
         }
-        guard let 입력한결제정보 = 입력한결제정보 else {
+        guard let selectedPaymentInfo = selectedPaymentInfo else {
             return
         }
         
-        let 결제수단 = 입력한결제수단
-        let 결제정보 = 입력한결제정보
-        
         let tossPayments = TossPayments(clientKey: Constants.clientKey)
         tossPayments.delegate = self
-        tossPayments.requestPayment(결제수단, 결제정보, on: self)
+        tossPayments.requestPayment(selectedPaymentMethod, selectedPaymentInfo, on: self)
     }
 }
 

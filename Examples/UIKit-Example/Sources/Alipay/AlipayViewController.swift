@@ -11,8 +11,8 @@ import UIKit
 import TossPayments
 
 class AlipayViewController: ViewController {
-    private lazy var 결제금액 = 100.0;
-    private lazy var 클라이언트키화면: TextField = {
+    private lazy var amount = 100.0
+    private lazy var clientKeyField: TextField = {
         let textField = TextField()
         textField.title = "Client Key"
         textField.text = Environment.clientKey
@@ -20,7 +20,7 @@ class AlipayViewController: ViewController {
         
         return textField
     }()
-    private lazy var 금액금액화면: TextField = {
+    private lazy var amountField: TextField = {
         let textField = TextField()
         textField.title = "금액(USD)"
         textField.text = "100"
@@ -28,65 +28,65 @@ class AlipayViewController: ViewController {
         
         return textField
     }()
-    private lazy var ALIPAY_버튼 = Button()
-    private lazy var ALIPAYHK_버튼 = Button()
-    private lazy var BILLEASE_버튼 = Button()
-    private lazy var BOOST_버튼 = Button()
-    private lazy var BPI_버튼 = Button()
-    private lazy var DANA_버튼 = Button()
-    private lazy var GCASH_버튼 = Button()
-    private lazy var RABBIT_LINE_PAY_버튼 = Button()
-    private lazy var TOUCHNGO_버튼 = Button()
-    private lazy var TRUEMONEY_버튼 = Button()
+    private lazy var alipayButton = Button()
+    private lazy var alipayHKButton = Button()
+    private lazy var billeaseButton = Button()
+    private lazy var boostButton = Button()
+    private lazy var bpiButton = Button()
+    private lazy var danaButton = Button()
+    private lazy var gcashButton = Button()
+    private lazy var rabbitLinePayButton = Button()
+    private lazy var touchNGoButton = Button()
+    private lazy var trueMoneyButton = Button()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        stackView.addArrangedSubview(클라이언트키화면)
-        stackView.addArrangedSubview(금액금액화면)
+        stackView.addArrangedSubview(clientKeyField)
+        stackView.addArrangedSubview(amountField)
         
-        stackView.addArrangedSubview(ALIPAY_버튼)
-        stackView.addArrangedSubview(ALIPAYHK_버튼)
-        stackView.addArrangedSubview(BILLEASE_버튼)
-        stackView.addArrangedSubview(BOOST_버튼)
-        stackView.addArrangedSubview(BPI_버튼)
-        stackView.addArrangedSubview(DANA_버튼)
-        stackView.addArrangedSubview(GCASH_버튼)
-        stackView.addArrangedSubview(RABBIT_LINE_PAY_버튼)
-        stackView.addArrangedSubview(TOUCHNGO_버튼)
-        stackView.addArrangedSubview(TRUEMONEY_버튼)
+        stackView.addArrangedSubview(alipayButton)
+        stackView.addArrangedSubview(alipayHKButton)
+        stackView.addArrangedSubview(billeaseButton)
+        stackView.addArrangedSubview(boostButton)
+        stackView.addArrangedSubview(bpiButton)
+        stackView.addArrangedSubview(danaButton)
+        stackView.addArrangedSubview(gcashButton)
+        stackView.addArrangedSubview(rabbitLinePayButton)
+        stackView.addArrangedSubview(touchNGoButton)
+        stackView.addArrangedSubview(trueMoneyButton)
         
-        ALIPAY_버튼.title = "ALIPAY 결제하기"
-        ALIPAYHK_버튼.title = "ALIPAYHK 결제하기"
-        BILLEASE_버튼.title = "BILLEASE 결제하기"
-        BOOST_버튼.title = "BOOST 결제하기"
-        BPI_버튼.title = "BPI 결제하기"
-        DANA_버튼.title = "DANA 결제하기"
-        GCASH_버튼.title = "GCASH 결제하기"
-        RABBIT_LINE_PAY_버튼.title = "RABBIT_LINE_PAY 결제하기"
-        TOUCHNGO_버튼.title = "TOUCHNGO 결제하기"
-        TRUEMONEY_버튼.title = "TRUEMONEY 결제하기"
+        alipayButton.title = "ALIPAY 결제하기"
+        alipayHKButton.title = "ALIPAYHK 결제하기"
+        billeaseButton.title = "BILLEASE 결제하기"
+        boostButton.title = "BOOST 결제하기"
+        bpiButton.title = "BPI 결제하기"
+        danaButton.title = "DANA 결제하기"
+        gcashButton.title = "GCASH 결제하기"
+        rabbitLinePayButton.title = "RABBIT_LINE_PAY 결제하기"
+        touchNGoButton.title = "TOUCHNGO 결제하기"
+        trueMoneyButton.title = "TRUEMONEY 결제하기"
         
-        ALIPAY_버튼.addTarget(self, action: #selector(ALIPAY_실행), for: .touchUpInside)
-        ALIPAYHK_버튼.addTarget(self, action: #selector(ALIPAYHK_실행), for: .touchUpInside)
-        BILLEASE_버튼.addTarget(self, action: #selector(BILLEASE_실행), for: .touchUpInside)
-        BOOST_버튼.addTarget(self, action: #selector(BOOST_실행), for: .touchUpInside)
-        BPI_버튼.addTarget(self, action: #selector(BPI_실행), for: .touchUpInside)
-        DANA_버튼.addTarget(self, action: #selector(DANA_실행), for: .touchUpInside)
-        GCASH_버튼.addTarget(self, action: #selector(GCASH_실행), for: .touchUpInside)
-        RABBIT_LINE_PAY_버튼.addTarget(self, action: #selector(RABBIT_LINE_PAY_실행), for: .touchUpInside)
-        TOUCHNGO_버튼.addTarget(self, action: #selector(TOUCHNGO_실행), for: .touchUpInside)
-        TRUEMONEY_버튼.addTarget(self, action: #selector(TRUEMONEY_실행), for: .touchUpInside)
+        alipayButton.addTarget(self, action: #selector(ALIPAY_실행), for: .touchUpInside)
+        alipayHKButton.addTarget(self, action: #selector(ALIPAYHK_실행), for: .touchUpInside)
+        billeaseButton.addTarget(self, action: #selector(BILLEASE_실행), for: .touchUpInside)
+        boostButton.addTarget(self, action: #selector(BOOST_실행), for: .touchUpInside)
+        bpiButton.addTarget(self, action: #selector(BPI_실행), for: .touchUpInside)
+        danaButton.addTarget(self, action: #selector(DANA_실행), for: .touchUpInside)
+        gcashButton.addTarget(self, action: #selector(GCASH_실행), for: .touchUpInside)
+        rabbitLinePayButton.addTarget(self, action: #selector(RABBIT_LINE_PAY_실행), for: .touchUpInside)
+        touchNGoButton.addTarget(self, action: #selector(TOUCHNGO_실행), for: .touchUpInside)
+        trueMoneyButton.addTarget(self, action: #selector(TRUEMONEY_실행), for: .touchUpInside)
     }
     
     @objc func textFieldDidChanged(_ sender: Any) {
         guard let superview = (sender as? UITextField)?.superview else { return }
         guard let text = (sender as? UITextField)?.text else { return }
         switch superview {
-        case 클라이언트키화면:
+        case clientKeyField:
             Environment.clientKey = text
-        case 금액금액화면:
-            결제금액 = Double(text) ?? 100.0
+        case amountField:
+            amount = Double(text) ?? 100.0
         default:
             break
         }
@@ -127,9 +127,8 @@ class AlipayViewController: ViewController {
         let tossPayments = TossPayments(clientKey: Environment.clientKey)
         tossPayments.delegate = self
         let orderId = randomString(length: 10)
-        print(orderId)
         tossPayments.requestPayment(PaymentMethod.해외간편결제, ForeignEasyPayPaymentInfo(
-            amount: 결제금액,
+            amount: amount,
             orderId: orderId,
             orderName: "토스 티셔츠 외 2건",
             provider: provider,

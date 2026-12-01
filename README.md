@@ -58,6 +58,30 @@ let widgetPaymentInfo = DefaultWidgetPaymentInfo(
 )
 ```
 
+### 결제 결과 처리하기
+
+`TossPaymentsResult.Success`는 결제 인증 결과입니다. 이 값을 받은 것만으로는 결제가 완료되지 않습니다.
+
+1. 앱은 `paymentKey`, `orderId`, `amount`를 가맹점 서버로 보냅니다.
+2. 가맹점 서버는 `orderId`와 `amount`가 서버에 저장한 주문 정보와 같은지 확인합니다.
+3. 값이 같으면 가맹점 서버에서 [결제 승인 API](https://docs.tosspayments.com/reference#결제-승인)를 호출합니다. 승인 응답을 받아야 결제가 완료됩니다.
+
+앱이 받은 금액을 그대로 믿지 말고, 반드시 서버에 저장한 주문 금액과 비교하세요. 시크릿 키는 앱에 넣지 않고 서버에서만 사용합니다.
+
+### customerKey 정하기
+
+결제위젯의 `customerKey`는 구매자를 식별하는 값입니다.
+
+- 구매자마다 다른 값을, 다른 사람이 추측할 수 없게 만드세요. UUID처럼 무작위성이 충분한 값을 가맹점 서버에서 발급해 회원과 연결해 두는 방식을 권장합니다.
+- 이메일, 전화번호, 순서대로 늘어나는 회원 번호처럼 알아내기 쉬운 값은 쓰지 마세요.
+- 여러 구매자가 같은 값을 쓰지 않게 하세요. 샘플 프로젝트는 UUID를 만들어 기본값으로 씁니다.
+
+### 운영 앱에서 주의할 점
+
+- 결제 결과 URL, `paymentKey`, `orderId` 같은 결제 식별자를 로그로 남기지 마세요.
+- `customerKey`처럼 기기에 보관해야 하는 값은 `UserDefaults`가 아닌 Keychain에 저장하세요.
+- `TossPaymentsEnvironment.stage`는 기본값 `v1`을 그대로 쓰세요.
+
 ### 샘플 프로젝트
 
 1. `payment-sdk-ios` 리포지토리를 클론하세요.
